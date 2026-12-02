@@ -1,0 +1,20 @@
+# Six findings, rule curl-auth-header, all in scripts/ -- and scripts/ no longer exists.
+#
+# What they are: an `Authorization: Basic ...` header on the LAST line of each quickstart installer
+# (scripts/kind.sh, scripts/kind-vcluster.sh, scripts/install-mac-intel.sh). The value decodes to
+# cyberjoker:123456, the documented demo login. The targets are 127.0.0.1:30082 or a local kind
+# LoadBalancer IP, a cluster the script itself creates. No live system is involved; nothing to rotate.
+#
+# Why fingerprints and not a path/pattern allowlist: scripts/ was deleted in 78cd2b12 on 2026-11-04,
+# so these findings exist ONLY IN HISTORY (fixed forward). A commit never changes, so these
+# fingerprints (commit:file:rule:line) are stable. This is the opposite of a value that recurs in the
+# working tree (e.g. a vendored spec), which must be allowlisted in the shared workflow instead,
+# because its fingerprint breaks when the line moves. Do not "simplify" one mechanism into the other.
+#
+# Authorised by Diego on 2026-12-02 after triage.
+840b9ba5027f07135a3a6b6e27ea01ef95622163:scripts/kind-vcluster.sh:curl-auth-header:472
+8c2e9ed6e6d7860f6bc5a4e89ca505c2106c77d3:scripts/kind-vcluster.sh:curl-auth-header:472
+90f3c02dd2252f1cd6508231900a9ec1fe823608:scripts/install-mac-intel.sh:curl-auth-header:450
+90f3c02dd2252f1cd6508231900a9ec1fe823608:scripts/kind.sh:curl-auth-header:433
+c9994273e9aab712d501da639c35ec8e63e3e966:scripts/install-mac-intel.sh:curl-auth-header:450
+c9994273e9aab712d501da639c35ec8e63e3e966:scripts/kind.sh:curl-auth-header:433
