@@ -1,0 +1,28 @@
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    # NO `branches:` filter, deliberately.
+    #
+    # This workflow carries codeql, gosec, trivy and sbom. With `branches: [main]` a PR based on
+    # ANOTHER branch — a stacked PR — matched nothing here and ran none of it, while GitHub still
+    # rendered a green tick and "All checks have passed". The absence presented as success, so a
+    # reviewer doing the right thing got a confirmation meaning the opposite.
+    #
+    # Measured in oasgen-provider on two PRs carrying identical code and differing only in base:
+    # 18 checks against main, 1 against a stack base (krateo-platformops/oasgen-provider#149).
+    #
+    # The `push:` filter above stays: push events are not PRs, and main is the only branch whose
+    # pushes should trigger a full run.
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+  pull-requests: read
+
+jobs:
+  security:
+    uses: krateo-platformops/.github/.github/workflows/security.yml@7da11cb60cee5cbfc7d9e8c9328692807b43cefd # 2.0.0
