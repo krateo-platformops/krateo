@@ -1,0 +1,9 @@
+# Every repository in this organisation names the maintainers team as its code
+# owner: GitHub requests the team's review on each pull request, and this file
+# is the only machine-readable record of who is accountable for this repository.
+# Git history cannot supply it -- every agent session commits as the same
+# account, so the most recent committer is the same name in every repository.
+#
+# The team, not three individual logins: membership changes in one place
+# instead of in every repository's file.
+*  @krateo-platformops/maintainers
