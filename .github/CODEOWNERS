@@ -1,6 +1,9 @@
-# Every organisation member is an owner: GitHub requests their review on each
-# pull request, and this file is the only machine-readable record of who is
-# accountable for this repository. Git history cannot supply it -- every agent
-# session commits as the same account -- and there are no teams to point at yet.
-# When teams exist, replace these three names with a team and this stays one line.
-*  @braghettos @EdmondDantes21 @fedepini
+# Every repository in this organisation names the maintainers team as its code
+# owner: GitHub requests the team's review on each pull request, and this file
+# is the only machine-readable record of who is accountable for this repository.
+# Git history cannot supply it -- every agent session commits as the same
+# account, so the most recent committer is the same name in every repository.
+#
+# The team, not three individual logins: membership changes in one place
+# instead of in every repository's file.
+*  @krateo-platformops/maintainers
