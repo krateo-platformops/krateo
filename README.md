@@ -45,12 +45,12 @@ Krateo installs with one Helm chart, the [installer](https://github.com/krateo-p
 ```sh
 helm install installer \
   oci://ghcr.io/krateo-platformops/charts/installer \
-  --version 0.3.469 \
-  --namespace krateo-system --create-namespace \
+  --version 0.3.1080 \
+  --namespace krateo-system --create-namespace --timeout 30m \
   --set bootstrap.coreProvider.enabled=true
 ```
 
-Browser-facing services get a LoadBalancer by default. On kind or bare metal, use `--set exposure.type=NodePort`; behind a Gateway API controller, use `Gateway`. The [kind walkthrough](https://github.com/krateo-platformops/installer/blob/main/docs/runbooks/kind-default-profile.md) covers a local cluster end to end, and the [usage guide](https://github.com/krateo-platformops/installer/blob/main/docs/usage.md) covers upgrades and uninstall.
+Browser-facing services get a LoadBalancer by default. On kind or bare metal, use `--set exposure.type=NodePort`; behind a Gateway API controller, use `Gateway`. The [quickstart](https://krateo-platformops.github.io/krateo-docs/next/get-started/quickstart) covers a local cluster end to end, and the [usage guide](https://github.com/krateo-platformops/installer/blob/main/docs/usage.md) covers upgrades and uninstall.
 
 No cluster at hand? Try Krateo in the browser in the [free self-service lab](https://killercoda.com/krateoplatformops). <!-- REPLACE: verify the lab runs the Helm installer -->
 
